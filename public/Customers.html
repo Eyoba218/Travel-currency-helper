@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Currency Helper</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js@11.2.4/public/assets/styles/choices.min.css">
+<script src="https://cdn.jsdelivr.net/npm/choices.js@11.2.4/public/assets/scripts/choices.min.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="Customers.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Travel Currency Helper</h1>
+        <p>Plan your trip, manage your budget, and travel with confidence.</p>
+    </header>
+
+    <nav>
+    <a href="index.html">Home</a>
+    <a href="Customers.html">Travel Planner</a>
+    <a href="About.html">About</a>
+    <a href="Help.html">Help</a>
+    <a href="#savedTrips">Saved Trips</a>
+</nav>
+    <main>
+
+        <!-- Currency Converter -->
+        <section id="converter">
+            <h2>Currency Converter</h2>
+            <p>Find out how much your money is worth in another currency.</p>
+
+            <form id="converterForm">
+
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" min="0" step="0.01" placeholder="Enter amount" required>
+
+                <label for="fromCurrency">From Currency</label>
+<select id="fromCurrency" required>
+    <option value="USD" selected>USD - US Dollar</option>
+    <option value="EUR">EUR - Euro</option>
+    <option value="GBP">GBP - British Pound</option>
+</select>
+
+<label for="toCurrency">To Currency</label>
+<select id="toCurrency" required>
+    <option value="USD">USD - US Dollar</option>
+    <option value="EUR" selected>EUR - Euro</option>
+    <option value="GBP">GBP - British Pound</option>
+</select>
+
+                <button type="submit">Convert Currency</button>
+
+            </form>
+
+            <p id="conversionResult" aria-live="polite"></p>
+            <div id="exchangeTrend">
+    <h3>30-Day Exchange Rate Trend</h3>
+    <p>See how your selected exchange rate has changed over time.</p>
+    <button type="button" id="showHistory">View Exchange Rate Trend</button>
+    <p id="historyMessage" aria-live="polite"></p>
+    <canvas id="exchangeChart"></canvas>
+</div>
+        </section>
+
+
+        <!-- Travel Budget Planner -->
+        <section id="budget">
+            <h2>Travel Budget Planner</h2>
+            <p>Estimate your travel expenses and see how much money you have left.</p>
+            <p>Enter your budget and expenses in your home currency.</p>
+            <p><strong>Note:</strong> Saved trips are publicly visible. Please use example trip details instead of personal information.</p>
+            <form id="budgetForm">
+
+                <label for="trip_name">Trip Name</label>
+                <input type="text" id="trip_name" placeholder="Example: Paris Vacation" required>
+
+                <label for="home_currency">Home Currency</label>
+<select id="home_currency" required>
+    <option value="USD" selected>USD - US Dollar</option>
+    <option value="EUR">EUR - Euro</option>
+    <option value="GBP">GBP - British Pound</option>
+</select>
+
+<label for="destination_currency">Destination Currency</label>
+<select id="destination_currency" required>
+    <option value="USD">USD - US Dollar</option>
+    <option value="EUR" selected>EUR - Euro</option>
+    <option value="GBP">GBP - British Pound</option>
+</select>
+
+                <label for="total_budget">Total Budget</label>
+                <input type="number" id="total_budget" min="0" step="0.01" required>
+
+                <h3>Estimated Expenses</h3>
+
+                <label for="hotel">Hotel</label>
+                <input type="number" id="hotel" min="0" step="0.01" value="0" required>
+
+                <label for="food">Food</label>
+                <input type="number" id="food" min="0" step="0.01" value="0" required>
+
+                <label for="transportation">Transportation</label>
+                <input type="number" id="transportation" min="0" step="0.01" value="0" required>
+
+                <label for="activities">Activities</label>
+                <input type="number" id="activities" min="0" step="0.01" value="0" required>
+
+                <label for="other_expenses">Other Expenses</label>
+                <input type="number" id="other_expenses" min="0" step="0.01" value="0" required>
+
+                <button type="button" id="calculateBudget">Calculate Budget</button>
+                <button type="submit">Save Trip</button>
+
+            </form>
+
+            <div id="budgetResult" aria-live="polite"></div>
+        </section>
+
+
+        <!-- Saved Trips -->
+        <section id="savedTrips">
+            <h2>Saved Trips</h2>
+            <p>View shared example travel budgets.</p>
+
+            <div id="tripList"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Travel Currency Helper | INST377 Final Project</p>
+    </footer>
+
+</body>
+
+</html>
